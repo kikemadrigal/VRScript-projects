@@ -86,8 +86,6 @@ Una vez importado, obtenemos el objeto mapper y sus layers con el conjunto de ti
 
    Dirígete al directorio /etc/samba y abre el archivo smb.conf con nano, escribe "sudo nano /etc/samba/smb.conf" :
 
-    <img src="docs/samba5.PNG" width="400">
-
    Dentro del archivo smb.conf baja hasta abajo y agrega la siguiente linea:
 
     ```	
@@ -119,12 +117,12 @@ Una vez importado, obtenemos el objeto mapper y sus layers con el conjunto de ti
 
     Reinica el MSXVR.
 
-    Una vez reiniciado escribe en el terminal de openbox "ifconfig" para ver la dirección ip, también es posible ver la dirección ip esbiendo en el terminal "hostname -I":
+    Abre de nuevo openbox y un terminal, escribe en el terminal de openbox "ifconfig" para ver la dirección ip, también es posible ver la dirección ip esbiendo en el terminal "hostname -I":
 
     <img src="docs/samba7.PNG" width="400">
 
 
-    Vamos a windows y en el explorador de archivos ponemos la ip del MSXVR, en mi caso escribo en la barra de direcciones \\192.168.1.19:
+    Vamos a windows y en el explorador de archivos ponemos la ip del MSXVR, en mi caso escribo en la barra de direcciones \\\\192.168.1.20:
 
 
    <img src="docs/samba9.PNG" width="400">
@@ -135,7 +133,7 @@ Una vez importado, obtenemos el objeto mapper y sus layers con el conjunto de ti
 
     ## Vscode + complementos IA
 
-    Aunque lo suyo es trabajar con github copilot, a mi me gusta windsurf o cursor ya que no necesitan unua cuenta de github:
+    Aunque lo suyo es trabajar con github copilot, a mi me gusta windsurf ya que no necesitan unua cuenta de github:
 
     <img src="docs/vscode1.PNG" width="400">
 
