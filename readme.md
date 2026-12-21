@@ -2,7 +2,7 @@
 
 ## Wulfgarl
 
-<img src="games/Wulfgarl/Wulfgarl/docs/caratula.jpg" width="400">
+<img src="games/Wulfgarl/Wulfgarl/docs/caratula.jpg" width="200">
 
 Un extraño virus ha infectado a los animales..
 Un dragón ha secuestrado a tu amada..
@@ -10,12 +10,10 @@ Coge las 3 llaves para abrir el candado y pasar de pantalla.
 
 Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/tree/main/games/Wulfgarl/Wulfgarl
 
-[vídeo](https://www.youtube.com/watch?v=9SSKmN3T6FQ&t=336s)
-
-[Foro MSXVR](http://msxvr.es/doc/forum/viewtopic.php?t=851)
+[Vídeo](https://www.youtube.com/watch?v=9SSKmN3T6FQ&t=336s) | [Foro MSXVR](http://msxvr.es/doc/forum/viewtopic.php?t=851)
 
 
-<img src="docs/tilesManager.png" width="400">
+
 
 
 ## Arkanoid
