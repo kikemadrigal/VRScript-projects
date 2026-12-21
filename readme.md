@@ -14,28 +14,35 @@ Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/t
 
 
 
-
-
 ## Arkanoid
 
-Son 3 aplicaciones: arkonid VRScript personal, arkanoid gamesaurus personal, arkanoid Alberto.
+<img src="games/Arkandroid/Arkandroid/docs/caratula.jpg" width="200">
 
-<img src="games/Arkandroid/Arkandroid/docs/arkanoid.png" width="400">
+Es un juego para ([MSXVR](https://msxvr.com/)), en el que dispones de una nave con un espejo y una bola de energía que tiene que romper las barreras enemigas y luchar contra los enemigos que vayan apareciendo.
 
+El enemigo intenta llegar al nuestro Sol de la vía láctea para destruirla.
+
+Dispones de 10 bombas que se activan pulsando la tecla "Ctrl" y que eliminan todos los objetos que ves en panatalla (menos las rocas fijas y los jefes finales).
+
+Ve acumulando escudos para que no te maten.
+
+El juego consta de 3 fases de 5 pantallas cada 1 y un jefe final.
+
+Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/tree/main/games/Arkandroid/Arkandroid
+
+[Vídeo](https://) 
 
 
 ## Lili the Cat
 
+<img src="games/Lili the cat/docs/caratula.jpg"  width="200"> 
+
 Juego en el que un gato tiene que coger la comida y cargarse a la población que pasa por debajo
 
-<img src="docs/lili1.PNG" width="400">
 
-<img src="docs/lili2.PNG" width="400">
+Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/tree/main/games/Lili%20the%20cat
 
-<img src="docs/lili3.PNG" width="400">
-
-
-
+[Vídeo](https://) 
 
 
 # Entorno de desarrollo
@@ -50,7 +57,7 @@ Juego en el que un gato tiene que coger la comida y cargarse a la población que
 
    <img src="docs/samba2.PNG" width="400">
 
-   Actualiza la fuente de los paquetes y los paquetes con sudo apt-get update && sudo apt upgrade
+   Actualiza la fuente de los paquetes y los paquetes con "sudo apt-get update && sudo apt upgrade":
 
    <img src="docs/samba3.PNG" width="400">
 
@@ -107,7 +114,7 @@ Juego en el que un gato tiene que coger la comida y cargarse a la población que
 
     ## Vscode + complementos IA
 
-    Aunque lo suyo es trabajar con github copilot, a mi me gusta windsurf ya que no necesitan unua cuenta de github:
+    Aunque lo suyo es trabajar con github copilot, a mi me gusta windsurf o code cursor ya que no necesitan unua cuenta de github:
 
     <img src="docs/vscode1.PNG" width="400">
 
