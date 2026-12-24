@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<icon name="imagenes/papa-noel-jugando.jpeg" />
+<description
+bundle="es_tipolisto_santa"
+name="Santa no suelta el saco"
+developer="MSXVR"
+date="16/12/2026"
+/>
+<application
+name="main.pi"
+/>

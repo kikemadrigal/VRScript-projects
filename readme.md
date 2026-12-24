@@ -45,6 +45,13 @@ Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/t
 [Vídeo](https://) 
 
 
+## Demo: Navidad Gatuna
+
+Escena navideña creada con VRScript: un árbol decorado y dos gatos animados.
+
+Para ver el proyecto, ve a [scripts_and_demos/navidad-gatuna](scripts_and_demos/navidad-gatuna/readme.md).
+
+
 # Entorno de desarrollo
 
 1. Instala samba

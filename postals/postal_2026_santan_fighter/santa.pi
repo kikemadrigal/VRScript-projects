@@ -1,0 +1,40 @@
+class Santa implements GL_Sprite{
+    properties:
+        animation_active = true;
+        index_animation = 0;
+        animations = ["punetazo", "patada", "oyuken", "patada-voladora", "fuego"];
+    virtual _operator_new(_name, _creator, _params)
+	{
+        Addanimationwithsheet("quieto", "imagenes/santa.png", 0, 4, 0, 0, 128, 128, -1, -1, -1, 0.18);
+        Addanimationwithsheet("punetazo", "imagenes/santa.png", 0, 4, 0, 128*1, 128, 128, -1, -1, -1, 0.18);
+        Addanimationwithsheet("patada", "imagenes/santa.png", 0, 4, 0, 128*2, 128, 128, -1, -1, -1, 0.18);
+        Addanimationwithsheet("oyuken", "imagenes/santa.png", 0, 4, 0, 128*3, 128, 128, -1, -1, -1, 0.18);
+        Addanimationwithsheet("patada-voladora", "imagenes/santa.png", 0, 4, 0, 128*4, 128, 128, -1, -1, -1, 0.18);
+        Addanimationwithsheet("fuego", "imagenes/santa.png", 0, 4, 0, 128*5, 128, 128, -1, -1, -1, 0.18);
+        Setanimation("quieto");
+        setPos(450, 310);
+        SetHFlip(true);
+        SetVisible(false);
+        SetCollision(True);	
+    }
+
+    virtual Move(){
+        if(GetAnimationLoops()<1){
+			animation_active=false;
+			return;
+		} else{
+            animation_active=true;
+            SetAnimation("quieto");
+        }
+    }
+
+    function nextAnimation()
+    {
+        if(animation_active==false) return;
+        index_animation = index_animation + 1;
+        if(index_animation >= sizeof(animations)){
+            index_animation = 0;
+        }
+        SetAnimation(animations[index_animation]);
+    }
+}

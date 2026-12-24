@@ -1,0 +1,34 @@
+namespace es_tipolisto_santa;
+
+class Child implements GL_Sprite{
+    properties:
+        app=null;
+
+	virtual _operator_new(_name, _creator, _params){
+		_type=_params[0];
+        app=_params[1];
+        Addanimationwithsheet("walk"+_type, "imagenes/children.png",0, 3, 0, _type*120, 128, 120, -1, -1, -1, 0.14);
+        Setanimation("walk"+_type);
+        SetVisible(false);
+        SetPriority(1);
+        SetPos(0, 330);
+        SetCollision(True);	
+        Setcollidermode(true);
+    }
+
+    function OnSpriteCollision(_self, _spr){
+        if( Class_Id(_spr)=="Gift"){
+            _spr.SetVisible(false);
+            _spr.SetPos(-100, -200);
+            SetVisible(false);
+            SetPos(800, 330);
+        }else if(Class_Id(_spr)=="Santa"){
+            _spr.nextAnimation();
+            //app.playRandSound();
+            //_random=Rand(0,sizeof(app.audios));
+            //GetEngine.LogPrint("random es "+_random);
+            if(app.temporizador%10==0)app.audios[1].Play();
+            else app.audios[0].Play();
+        }
+    }
+}

@@ -1,0 +1,17 @@
+namespace es_tipolisto_santa;
+
+class Gift implements GL_Sprite{
+    properties:
+	    type=0;
+	virtual _operator_new(_name, _creator, _params){
+		_type=_params[0];
+        type=_type;
+        Addanimationwithsheet("gift"+_type, "imagenes/gifts.png", _type, _type, 0, 0, 40, 40);
+        Setanimation("gift"+_type);
+        SetPOs(100, 300);
+        SetPriority(1);
+        SetCollision(True);	
+    }
+
+
+}

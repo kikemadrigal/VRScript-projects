@@ -1,0 +1,216 @@
+namespace es_tipolisto_santa;
+
+class main implements GL_Program
+{
+    properties:
+        imagenes = [
+            "imagenes/jugando.png",
+            "imagenes/casa.png",
+            "imagenes/gatos.png"
+        ];
+        //Guadamos unos punteros de niños para hacer visibles o invisibles según la pantalla
+        childrens=[];
+        //Guadamos un puntero de los regalos para hacerlos visibles e invidsibles según la pantalla
+        gifts=[];
+        santa=null;
+        pantalla = 0;
+        temporizador = 180;
+        fondo = null;
+        caption = null;
+        music = null;
+        gatoNaranja = null;
+        gatoGris = null;
+        gato_escondido = null;
+
+        posiciones_gato_escondido=[
+            [118,241],
+            [410,222],
+            [667,237],
+            [293,305],
+            [118,290],
+            [410,156],
+            [293,364],
+            [667,292]
+        ];
+        position_hiden_cat=0;
+        _indice_crio = 0;
+        sound_list_names=[
+			"oyuken",
+			"punetazo"
+		];
+        audios=[];
+    virtual start()
+    {
+        Setbackcolor(RGB(0, 0, 0));
+        Setresolution(800, 450);
+        Setviewscale(-3);
+        Setvsync(true);
+        Setframerate(30);
+        //GetActiveStage().SetDebug(true);
+        
+        fondo = NewObject("fondo", "gl_sprite");
+        fondo.Addframe("imagenes/jugando.png");
+        fondo.SetPos(0, 0);
+        fondo.SetSize(800, 450, true);
+        fondo.SetPriority(-10);
+
+        //Creamos 8 niños que se mueven de izquierda a derecha y viceversa
+        for(i=0; i<7; i++){
+            _child = NewObject("child"+i, "Child", null, [i, this]);
+            childrens+=[_child];
+        }
+
+        //Creamos 10 regalos
+        for(i=0; i<13; i++){
+            _gift=NewObject("gift"+i,"Gift",null,[i]);
+            gifts+=[_gift];
+        }
+        //creamos los gatos que se mueven de izquierda a derecha y viceversa
+		gatoNaranja=NewObject("gato_naranja", "Gato", null,	["imagenes/gato_naranja.png", 105, GetResY()-60, 1.2]);
+		gatoGris=NewObject("gato_gris", "Gato", null,["imagenes/gato_gris.png", 595, GetResY()-60, -1.0]);
+        gato_escondido=NewObject("gato_escondido", "GL_Sprite");
+        gato_escondido.AddFrame("imagenes/gato.png", 50, 50);
+        gato_escondido.setVisible(false);
+        gato_escondido.setSize(50, 50);
+
+        //Creamos a papa noel
+        santa = NewObject("santa", "Santa");
+        
+        caption = NewObject("title", "GL_Text");
+        caption.SetFont("fonts/matrix.ttf", 18);
+        caption.SetAlign(DT_CENTER);
+        caption.SetColor(RGB(255, 220, 80));
+        caption.SetText("Que guapo esta el street fighter!!");
+
+
+        for(i=0; i<sizeof(sound_list_names); i++){
+			_audio=NewObject("sound", "GL_Sound");
+            _audio.Load("music/"+sound_list_names[i]+".ogg");
+            _audio.SetVolume(255);
+            audios+=[_audio];
+		}
+
+
+        music = NewMusic("ost");
+        music.SetLoop(true);
+        music.Load("music/cancion.ogg");
+        music.Play(); 
+
+
+        _change("loop");
+    }
+
+
+   function OnFadeOutComplete()
+    {
+        pantalla++;
+        if(pantalla == 1) {
+            caption.SetText("No me quiteis los MSXVERES!!");
+            temporizador = 1000;
+            //Quitamos los gatos
+            gatoNaranja.SetVisible(false);
+            gatoGris.SetVisible(false);
+            gato_escondido.SetVisible(false);
+            //Mostramos a papa noel
+            santa.SetVisible(true);
+            //Hacemos visibles los regalos
+            for(i=0; i<sizeof(gifts); i++){
+                gifts[i].SetVisible(true);
+                _gift=gifts[i];
+                //Posicionamos los regalos según su tipo
+                if(_gift.type>2 && _gift.type<=5){
+                    _gift.SetPos(540,  380-_gift.GetHeight()*_gift.type+(3*_gift.GetHeight()));
+                }else if(_gift.type>5 && _gift.type<=9){
+                    _gift.SetPos(580, 380-_gift.GetHeight()*_gift.type+(7*_gift.GetHeight()));
+                }else if(_gift.type>9 && _gift.type<=11){
+                    _gift.SetPos(620, 380-_gift.GetHeight()*_gift.type+(11*_gift.GetHeight()));
+                }else{
+                    _gift.SetPos(500, 380-_gift.GetHeight()*_gift.type);
+                }
+            }   
+
+        }
+        //Si es la pantalla de los regalos hacemos visibles a los niños y a papa noel
+        else if(pantalla == sizeof(imagenes)-1){ 
+            caption.SetText("Feliz navidad!!");
+            //caption.SetSize(48);
+            caption.SetFont("fonts/matrix.ttf", 48);
+            temporizador = 1000;
+            santa.SetVisible(false);
+            gato_escondido.SetVisible(false);
+            //hacemos invisible a los niños
+            for(i=0; i<sizeof(childrens); i++){
+                childrens[i].SetVisible(false);
+                childrens[i].SetPos(0, 330);
+            }
+            //hacemos invisible a los regalos
+            for(i=0; i<sizeof(gifts); i++){
+                gifts[i].SetVisible(false);
+            }
+            //Hacemos invisible a papa noel
+            santa.SetVisible(false);
+            //Mostramos a los gatos corriendo
+            gatoNaranja.SetVisible(true);
+            gatoGris.SetVisible(true);
+            //mostramos el gato escondido
+            gato_escondido.SetVisible(true);
+
+        }else{
+            caption.SetText("Que guapo esta el street fighter!!");
+            //caption.SetSize(18);
+            caption.SetFont("fonts/matrix.ttf", 18);
+            temporizador = 180;
+        }
+ 
+        
+        if(pantalla >= sizeof(imagenes)){
+            pantalla = 0;
+        }
+
+        fondo.RemoveFrames();  
+        fondo.Addframe(imagenes[pantalla]);
+        fondo.SetSize(800, 450, true);
+        fondo.CreateFX("fadein").Start(500);
+
+    }
+
+
+    state "loop":
+    {
+        if(temporizador > 0){
+            temporizador--;
+            // Si es la pantalla de los regalos actualizamos la lógica de los movimientos
+            if(pantalla == 1){
+                _child=childrens[_indice_crio];
+                _child.SetVisible(true);
+                _child.SetX(_child.GetX()+3);
+                //Si el niño está a la derecha de la pantalla lo hacemos invisible y le cambiamos la posición
+                if(_child.GetX() > 500){
+                    _child.SetPos(0, 330);
+                    _child.SetVisible(false);
+                    //Vamos cambiando de niño
+                    if(_indice_crio == sizeof(childrens)-1)_indice_crio = 0;
+                    else _indice_crio++;
+                }
+            } else if(pantalla == sizeof(imagenes)-1){ 
+                //Actualizamos la lógica del gato escondido   
+                if(temporizador % 60 == 0){
+                    position_hiden_cat++;
+                    if(position_hiden_cat >= sizeof(posiciones_gato_escondido)){
+                        position_hiden_cat = 0;
+                    }
+                    gato_escondido.SetPos(posiciones_gato_escondido[position_hiden_cat][0], posiciones_gato_escondido[position_hiden_cat][1]);
+                }
+            }
+        }else{
+            _efecto_negro = fondo.CreateFX("fadeout");
+            _efecto_negro.Start(500);
+            _efecto_negro.SetOnFinish(this, "OnFadeOutComplete");
+        }
+        //caption.SetText("Tiempo: "+temporizador+", pantalla: "+pantalla);
+    }
+
+
+
+
+}
