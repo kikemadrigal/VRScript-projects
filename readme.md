@@ -2,7 +2,7 @@
 
 ## Wulfgarl
 
-<img src="games/Wulfgarl/Wulfgarl/docs/caratula.jpg" width="200">
+<p align="center"><img src="games/Wulfgarl/Wulfgarl/docs/caratula.jpg" width="200"></p>
 
 Un extraño virus ha infectado a los animales..
 Un dragón ha secuestrado a tu amada..
@@ -16,7 +16,7 @@ Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/t
 
 ## Arkanoid
 
-<img src="games/Arkandroid/Arkandroid/docs/caratula.jpg" width="200">
+<p align="center"><img src="games/Arkandroid/Arkandroid/docs/caratula.jpg" width="200"></p>
 
 Es un juego para ([MSXVR](https://msxvr.com/)), en el que dispones de una nave con un espejo y una bola de energía que tiene que romper las barreras enemigas y luchar contra los enemigos que vayan apareciendo.
 
@@ -35,7 +35,7 @@ Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/t
 
 ## Lili the Cat
 
-<img src="games/Lili the cat/docs/caratula.jpg"  width="200"> 
+<p align="center"><img src="games/Lili the cat/docs/caratula.jpg" width="200"></p>
 
 Juego en el que un gato tiene que coger la comida y cargarse a la población que pasa por debajo
 
@@ -45,11 +45,6 @@ Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/t
 [Vídeo](https://) 
 
 
-## Demo: Navidad Gatuna
-
-Escena navideña creada con VRScript: un árbol decorado y dos gatos animados.
-
-Para ver el proyecto, ve a [scripts_and_demos/navidad-gatuna](scripts_and_demos/navidad-gatuna/readme.md).
 
 
 # Entorno de desarrollo
