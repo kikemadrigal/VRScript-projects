@@ -2,7 +2,7 @@
 
 ## Wulfgarl
 
-<p align="center"><img src="games/Wulfgarl/Wulfgarl/docs/caratula.jpg" width="200"></p>
+<p align="center"><img src="games/Wulfgarl/docs/caratula.jpg" width="200"></p>
 
 Un extraño virus ha infectado a los animales..
 Un dragón ha secuestrado a tu amada..
