@@ -10,6 +10,8 @@ Coge las 3 llaves para abrir el candado y pasar de pantalla.
 
 Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/tree/main/games/Wulfgarl/Wulfgarl
 
+Descarga: https://games.tipolisto.es/download.php
+
 [Vídeo](https://www.youtube.com/watch?v=9SSKmN3T6FQ&t=336s) | [Foro MSXVR](http://msxvr.es/doc/forum/viewtopic.php?t=851)
 
 
