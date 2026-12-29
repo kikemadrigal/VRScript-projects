@@ -8,7 +8,7 @@ Un extraño virus ha infectado a los animales..
 Un dragón ha secuestrado a tu amada..
 Coge las 3 llaves para abrir el candado y pasar de pantalla.
 
-Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/tree/main/games/Wulfgarl/Wulfgarl
+Para ver más detalles ve a: https://github.com/kikemadrigal/VRScript-projects/tree/main/games/Wulfgarl
 
 Descarga: https://games.tipolisto.es/download.php
 
